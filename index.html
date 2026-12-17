@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A five-question CSUN campus location quiz built with the Google Maps JavaScript API."
+    />
+    <title>CSUN Location Quiz</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/config.js" defer></script>
+    <script src="js/locations.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#main" aria-label="CSUN Location Quiz home">
+        <span class="wordmark-icon" aria-hidden="true">M</span>
+        <span>MATADOR MAP CHALLENGE</span>
+      </a>
+      <span class="header-note">California State University, Northridge</span>
+    </header>
+
+    <main class="app-shell" id="main">
+      <section class="game-panel" aria-labelledby="page-title">
+        <div class="eyebrow">Campus geography</div>
+        <h1 id="page-title">CSUN Location Quiz</h1>
+        <p class="intro">
+          Find five campus locations. Double-click your guess on the map. The map
+          stays fixed so every round uses the same view.
+        </p>
+
+        <div class="scoreboard" aria-label="Game progress">
+          <div class="scoreboard-item">
+            <span class="stat-label">ROUND</span>
+            <strong id="round-count">0 / 5</strong>
+          </div>
+          <div class="scoreboard-item">
+            <span class="stat-label">CORRECT</span>
+            <strong id="score-count">0</strong>
+          </div>
+          <div class="scoreboard-item">
+            <span class="stat-label">TIME</span>
+            <strong id="timer">0:00</strong>
+          </div>
+        </div>
+
+        <div class="sound-control">
+          <div class="sound-control-copy">
+            <span class="sound-control-title">Answer sounds</span>
+            <span class="sound-control-hint">Audio feedback for each guess</span>
+          </div>
+          <button
+            class="sound-toggle"
+            id="sound-toggle"
+            type="button"
+            aria-pressed="true"
+          >
+            Sound: On
+          </button>
+        </div>
+
+        <div class="question-card" aria-live="polite" aria-atomic="true">
+          <span class="question-label" id="question-label">READY?</span>
+          <p class="question-prompt" id="question-prompt">
+            Press Start Quiz when the map is ready.
+          </p>
+        </div>
+
+        <p class="map-instruction" id="map-instruction">
+          Double-click the map to place your guess.
+        </p>
+
+        <button class="start-button" id="start-button" type="button" disabled>
+          Start Quiz
+        </button>
+
+        <p class="setup-message" id="setup-message" role="status" aria-live="polite">
+          Loading quiz setup…
+        </p>
+
+        <div class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true">
+          <span class="feedback-mark" id="feedback-mark" aria-hidden="true"></span>
+          <p id="feedback-text">Your answer feedback will appear here.</p>
+        </div>
+
+        <div class="high-score">
+          <span class="high-score-icon" aria-hidden="true">★</span>
+          <span>Best score</span>
+          <strong id="high-score">No score yet</strong>
+        </div>
+
+        <p class="small-note">
+          Your best score is saved in this browser. A correct guess must be within
+          the marked location area.
+        </p>
+      </section>
+
+      <section class="map-section" aria-label="Quiz map">
+        <div class="map-topline">
+          <span class="map-heading">CSUN campus</span>
+          <span class="map-status" id="map-status">Loading map…</span>
+        </div>
+        <div id="map" class="map-canvas" aria-label="Map of the CSUN campus">
+          <div class="map-placeholder">
+            <div class="placeholder-mark" aria-hidden="true">M</div>
+            <p>The campus map will appear here.</p>
+            <span>Add your Google Maps API key in <code>js/config.js</code>.</span>
+          </div>
+        </div>
+        <div class="map-legend">
+          <span><i class="legend-dot guess-dot"></i>Your guess</span>
+          <span><i class="legend-dot correct-dot"></i>Correct area</span>
+          <span><i class="legend-dot missed-dot"></i>Missed target area</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Built with the Google Maps JavaScript API</span>
+      <span>Map panning and zooming are disabled during the quiz.</span>
+    </footer>
+  </body>
+</html>
